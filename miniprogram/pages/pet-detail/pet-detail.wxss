@@ -1,0 +1,170 @@
+/* pages/pet-detail/pet-detail.wxss */
+.pet-header {
+  text-align: center;
+  padding: 48rpx 32rpx 32rpx;
+  background: #fff;
+  margin-bottom: 16rpx;
+}
+.pet-avatar-lg { width: 160rpx; height: 160rpx; border-radius: 50%; }
+.pet-avatar-lg-placeholder {
+  width: 160rpx; height: 160rpx;
+  border-radius: 50%;
+  background: #E8F5E9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 72rpx;
+  margin: 0 auto;
+}
+.pet-name-lg { font-size: 40rpx; font-weight: 700; display: block; margin-top: 16rpx; }
+.pet-sub { font-size: 24rpx; color: #999; display: block; margin-top: 4rpx; }
+.btn-edit {
+  margin-top: 20rpx;
+  font-size: 24rpx;
+  color: #4CAF50;
+  border: 1px solid #4CAF50;
+  border-radius: 24rpx;
+  padding: 8rpx 32rpx;
+  display: inline-block;
+  background: transparent;
+}
+
+/* Tab */
+.tab-bar {
+  display: flex;
+  background: #fff;
+  border-bottom: 1px solid #F0F0F0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 24rpx 0;
+  font-size: 28rpx;
+  color: #666;
+  position: relative;
+}
+.tab-item.active { color: #4CAF50; font-weight: 600; }
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40rpx;
+  height: 4rpx;
+  background: #4CAF50;
+  border-radius: 2rpx;
+}
+
+/* 信息行 */
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 16rpx 0;
+  border-bottom: 1px solid #F5F5F5;
+}
+.info-label { color: #999; font-size: 28rpx; }
+.info-value { color: #333; font-size: 28rpx; }
+
+/* 表单 */
+.form-group { margin-bottom: 24rpx; }
+.form-label { font-size: 28rpx; color: #333; margin-bottom: 12rpx; display: block; }
+.form-row { display: flex; gap: 24rpx; }
+.flex-1 { flex: 1; }
+.form-input {
+  background: #F5F5F5;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+}
+.form-picker {
+  background: #F5F5F5;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  color: #333;
+}
+.form-textarea {
+  background: #F5F5F5;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  min-height: 120rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+.form-buttons { padding: 24rpx; }
+
+.avatar-upload { margin-top: 8rpx; }
+.avatar-preview { width: 160rpx; height: 160rpx; border-radius: 16rpx; }
+.avatar-placeholder {
+  width: 160rpx; height: 160rpx;
+  border-radius: 16rpx;
+  background: #F5F5F5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  font-size: 28rpx;
+  border: 2rpx dashed #ddd;
+}
+
+.section-actions { padding: 24rpx; }
+.btn-sm {
+  font-size: 24rpx;
+  background: #4CAF50;
+  color: #fff;
+  padding: 12rpx 32rpx;
+  border-radius: 24rpx;
+  border: none;
+  display: inline-block;
+}
+.btn-cancel {
+  font-size: 28rpx;
+  background: #F5F5F5;
+  color: #666;
+  padding: 16rpx 32rpx;
+  border-radius: 12rpx;
+  border: none;
+}
+
+.weight-record { margin-bottom: 12rpx; }
+.record-weight { font-size: 36rpx; font-weight: 700; color: #4CAF50; }
+.record-notes { font-size: 24rpx; color: #999; margin-top: 8rpx; }
+
+.health-record { margin-bottom: 12rpx; }
+.health-type { font-size: 22rpx; padding: 2rpx 12rpx; border-radius: 8rpx; margin-right: 8rpx; }
+.health-type.vaccine { background: #E3F2FD; color: #1976D2; }
+.health-type.deworm { background: #FFF3E0; color: #E65100; }
+.health-type.vet_visit { background: #FCE4EC; color: #C62828; }
+.health-type.medication { background: #F3E5F5; color: #7B1FA2; }
+.health-type.bath { background: #E1F5FE; color: #0277BD; }
+.health-type.grooming { background: #E8F5E9; color: #2E7D32; }
+.health-title { font-size: 28rpx; margin-left: 8rpx; }
+.health-desc { font-size: 24rpx; color: #666; margin-top: 8rpx; }
+.health-next { font-size: 22rpx; color: #FF9800; margin-top: 4rpx; }
+
+.dialog-mask {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 100;
+}
+.dialog-box {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  width: 580rpx;
+}
+.dialog-title { font-size: 32rpx; font-weight: 600; margin-bottom: 24rpx; text-align: center; }
+.dialog-input {
+  background: #F5F5F5;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  margin-bottom: 16rpx;
+}
+.dialog-buttons { display: flex; gap: 16rpx; margin-top: 24rpx; justify-content: flex-end; }

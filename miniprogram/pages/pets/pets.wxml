@@ -1,0 +1,34 @@
+<!-- pages/pets/pets.wxml - 宠物列表 -->
+<view class="container">
+  <view class="header">
+    <text class="header-title">我的宠物</text>
+    <text class="add-btn" bindtap="goAddPet">+ 添加</text>
+  </view>
+
+  <view wx:if="{{pets.length === 0}}" class="empty-state">
+    <text class="empty-icon">🐾</text>
+    <text class="empty-text">还没有添加宠物</text>
+    <text class="empty-hint">点击右上角「添加」开始</text>
+  </view>
+
+  <view wx:for="{{pets}}" wx:key="_id" class="pet-card" bindtap="goDetail" data-id="{{item._id}}">
+    <view class="pet-avatar-section">
+      <image wx:if="{{item.avatar}}" src="{{item.avatar}}" class="pet-avatar" mode="aspectFill" />
+      <view wx:else class="pet-avatar-placeholder">
+        <text>{{item.name[0] || '🐾'}}</text>
+      </view>
+    </view>
+    <view class="pet-info">
+      <view class="pet-name-row">
+        <text class="pet-name">{{item.name}}</text>
+        <text class="pet-gender">{{item.gender === 'male' ? '♂' : item.gender === 'female' ? '♀' : ''}}</text>
+      </view>
+      <text class="pet-breed">{{item.breed || '未设置品种'}} | {{item.species || '其他'}}</text>
+      <view class="pet-meta">
+        <text class="meta-item">{{item.weight ? item.weight + 'kg' : '未知体重'}}</text>
+        <text class="meta-item" wx:if="{{item.birthday}}">{{item._age}}</text>
+      </view>
+    </view>
+    <view class="pet-arrow">→</view>
+  </view>
+</view>

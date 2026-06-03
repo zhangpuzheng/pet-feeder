@@ -1,0 +1,44 @@
+/* pages/stats/stats.wxss */
+.header { padding: 24rpx 32rpx; }
+.header-title { font-size: 36rpx; font-weight: 700; }
+.section { padding: 16rpx 24rpx; }
+.section-title { font-size: 30rpx; font-weight: 600; padding: 24rpx 24rpx 12rpx; }
+
+.pet-selector {
+  background: #E8F5E9;
+  color: #4CAF50;
+  padding: 12rpx 32rpx;
+  border-radius: 32rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+.period-selector {
+  background: #F5F5F5;
+  padding: 12rpx 24rpx;
+  border-radius: 24rpx;
+  font-size: 24rpx;
+  color: #666;
+}
+
+.overview-cards { display: flex; gap: 16rpx; padding: 16rpx 24rpx; }
+.overview-card {
+  flex: 1; background: #fff;
+  border-radius: 16rpx; padding: 24rpx; text-align: center;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.04);
+}
+.overview-value { font-size: 36rpx; font-weight: 700; color: #4CAF50; display: block; }
+.overview-label { font-size: 22rpx; color: #999; margin-top: 4rpx; display: block; }
+
+.card { background: #fff; margin: 16rpx 24rpx; padding: 24rpx; border-radius: 16rpx; box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.04); }
+.card-title { font-size: 28rpx; font-weight: 600; }
+.chart { width: 100%; height: 360rpx; margin-top: 16rpx; }
+.chart-small { width: 100%; height: 300rpx; margin-top: 16rpx; }
+
+.mini-record {
+  display: flex; justify-content: space-between; align-items: center;
+  background: #fff; padding: 20rpx 24rpx; margin: 8rpx 24rpx;
+  border-radius: 12rpx; font-size: 26rpx;
+}
+.mr-pet { font-weight: 600; }
+.mr-amount { color: #4CAF50; font-weight: 600; }
+.mr-time { color: #999; font-size: 22rpx; }

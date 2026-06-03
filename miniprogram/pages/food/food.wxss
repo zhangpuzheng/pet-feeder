@@ -1,0 +1,97 @@
+/* pages/food/food.wxss */
+.header { padding: 24rpx 32rpx; }
+.header-title { font-size: 36rpx; font-weight: 700; }
+.add-btn { font-size: 28rpx; color: #4CAF50; }
+
+.empty-state { text-align: center; padding: 120rpx 0; }
+.empty-icon { font-size: 80rpx; }
+.empty-text { color: #999; font-size: 28rpx; margin-top: 16rpx; display: block; }
+.empty-hint { color: #bbb; font-size: 24rpx; margin-top: 8rpx; display: block; }
+
+.food-card { margin-bottom: 16rpx; }
+.food-header { margin-bottom: 12rpx; }
+.food-name { font-size: 32rpx; font-weight: 600; }
+.food-brand { font-size: 24rpx; color: #999; }
+.food-type {
+  font-size: 22rpx;
+  background: #E8F5E9;
+  color: #4CAF50;
+  padding: 2rpx 16rpx;
+  border-radius: 8rpx;
+}
+.food-row { margin-bottom: 8rpx; }
+.food-spec { font-size: 24rpx; color: #666; }
+.food-weight { font-size: 22rpx; color: #999; }
+
+.stock-section { margin: 12rpx 0; }
+.stock-label { font-size: 22rpx; color: #999; }
+.stock-text { font-size: 22rpx; color: #333; font-weight: 600; }
+.progress-bar {
+  height: 8rpx;
+  background: #F0F0F0;
+  border-radius: 4rpx;
+  margin-top: 8rpx;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4CAF50, #66BB6A);
+  border-radius: 4rpx;
+  transition: width 0.3s;
+}
+
+.food-actions { display: flex; gap: 24rpx; margin-top: 16rpx; padding-top: 12rpx; border-top: 1px solid #F0F0F0; }
+.action-link { font-size: 24rpx; color: #4CAF50; }
+.action-link.danger { color: #E53935; }
+
+.dialog-mask {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 100;
+}
+.dialog-box {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  width: 620rpx;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+.dialog-title { font-size: 32rpx; font-weight: 600; margin-bottom: 24rpx; text-align: center; }
+.dialog-food { font-size: 28rpx; color: #333; text-align: center; margin-bottom: 16rpx; display: block; }
+.dialog-input {
+  background: #F5F5F5;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  margin-bottom: 16rpx;
+}
+.form-input {
+  background: #F5F5F5;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  margin-bottom: 16rpx;
+}
+.form-picker {
+  background: #F5F5F5;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 12rpx;
+}
+.form-textarea {
+  background: #F5F5F5; border-radius: 12rpx; padding: 20rpx;
+  font-size: 28rpx; min-height: 80rpx; width: 100%; box-sizing: border-box; margin-bottom: 16rpx;
+}
+.dialog-buttons { display: flex; gap: 16rpx; margin-top: 24rpx; justify-content: flex-end; }
+.btn-cancel {
+  font-size: 28rpx; background: #F5F5F5; color: #666;
+  padding: 16rpx 32rpx; border-radius: 12rpx; border: none;
+}
+.btn-sm {
+  font-size: 28rpx; background: #4CAF50; color: #fff;
+  padding: 16rpx 32rpx; border-radius: 12rpx; border: none;
+}

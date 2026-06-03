@@ -1,0 +1,32 @@
+/* pages/profile/profile.wxss */
+.user-card {
+  text-align: center;
+  padding: 56rpx 32rpx 40rpx;
+  background: linear-gradient(135deg, #4CAF50, #66BB6A);
+  color: #fff;
+  border-radius: 0 0 32rpx 32rpx;
+}
+.user-avatar { width: 120rpx; height: 120rpx; border-radius: 50%; border: 4rpx solid rgba(255,255,255,0.6); }
+.user-avatar-placeholder {
+  width: 120rpx; height: 120rpx; border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 48rpx; color: #fff;
+  margin: 0 auto;
+}
+.user-name { font-size: 36rpx; font-weight: 700; display: block; margin-top: 16rpx; }
+.user-family { font-size: 24rpx; opacity: 0.8; display: block; margin-top: 4rpx; }
+
+.action-list { background: #fff; margin: 24rpx; border-radius: 16rpx; overflow: hidden; }
+.action-item {
+  display: flex; align-items: center;
+  padding: 28rpx 24rpx;
+  border-bottom: 1px solid #F5F5F5;
+}
+.action-item:last-child { border-bottom: none; }
+.action-icon { font-size: 36rpx; margin-right: 20rpx; }
+.action-label { flex: 1; font-size: 30rpx; color: #333; }
+.action-arrow { font-size: 32rpx; color: #ccc; }
+
+.mt-24 { margin-top: 24rpx; }
+.version { text-align: center; font-size: 22rpx; color: #ccc; padding: 32rpx; }

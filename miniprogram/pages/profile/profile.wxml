@@ -1,0 +1,57 @@
+<!-- pages/profile/profile.wxml - 个人中心 -->
+<view class="container">
+  <!-- 用户信息 -->
+  <view class="user-card">
+    <image class="user-avatar" src="{{userInfo.avatarUrl || ''}}" mode="aspectFill" wx:if="{{userInfo.avatarUrl}}" />
+    <view wx:else class="user-avatar-placeholder">
+      <text>{{userInfo.nickName ? userInfo.nickName[0] : '🐾'}}</text>
+    </view>
+    <text class="user-name">{{userInfo.nickName || '宠物家长'}}</text>
+    <text class="user-family" wx:if="{{familyName}}">{{familyName}}</text>
+  </view>
+
+  <!-- 功能列表 -->
+  <view class="action-list">
+    <view class="action-item" bindtap="navTo" data-page="pets">
+      <text class="action-icon">🐾</text>
+      <text class="action-label">我的宠物</text>
+      <text class="action-arrow">→</text>
+    </view>
+    <view class="action-item" bindtap="navTo" data-page="schedule">
+      <text class="action-icon">⏰</text>
+      <text class="action-label">喂食计划</text>
+      <text class="action-arrow">→</text>
+    </view>
+    <view class="action-item" bindtap="navTo" data-page="food">
+      <text class="action-icon">🛒</text>
+      <text class="action-label">食物库存</text>
+      <text class="action-arrow">→</text>
+    </view>
+    <view class="action-item" bindtap="navTo" data-page="stats">
+      <text class="action-icon">📊</text>
+      <text class="action-label">数据统计</text>
+      <text class="action-arrow">→</text>
+    </view>
+    <view class="action-item" bindtap="navTo" data-page="family">
+      <text class="action-icon">👨‍👩‍👧‍👦</text>
+      <text class="action-label">家庭管理</text>
+      <text class="action-arrow">→</text>
+    </view>
+  </view>
+
+  <!-- 其他 -->
+  <view class="action-list mt-24">
+    <view class="action-item" bindtap="subscribeMsg">
+      <text class="action-icon">🔔</text>
+      <text class="action-label">消息提醒设置</text>
+      <text class="action-arrow">→</text>
+    </view>
+    <view class="action-item" bindtap="about">
+      <text class="action-icon">ℹ️</text>
+      <text class="action-label">关于</text>
+      <text class="action-arrow">→</text>
+    </view>
+  </view>
+
+  <view class="version">宠物喂食管家 v1.0.0</view>
+</view>

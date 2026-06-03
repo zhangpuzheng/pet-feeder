@@ -1,0 +1,89 @@
+<!-- pages/food/food.wxml - 食物库存管理 -->
+<view class="container">
+  <view class="header flex-between">
+    <text class="header-title">食物库存</text>
+    <text class="add-btn" bindtap="addFood">+ 添加</text>
+  </view>
+
+  <view wx:if="{{foods.length === 0}}" class="empty-state">
+    <text class="empty-icon">🛒</text>
+    <text class="empty-text">还没有添加食物</text>
+    <text class="empty-hint">记录宠物食品，跟踪库存</text>
+  </view>
+
+  <view wx:for="{{foods}}" wx:key="_id" class="card food-card">
+    <view class="food-header flex-between">
+      <view>
+        <text class="food-name">{{item.name}}</text>
+        <text wx:if="{{item.brand}}" class="food-brand"> {{item.brand}}</text>
+      </view>
+      <text class="food-type">{{typeMap[item.type] || item.type}}</text>
+    </view>
+
+    <view class="food-row flex-between">
+      <text class="food-spec">{{item.spec ? item.spec : ''}} {{item.unit || ''}}</text>
+      <text class="food-weight">单只 {{item.package_weight || 0}}g</text>
+    </view>
+
+    <!-- 库存进度 -->
+    <view class="stock-section">
+      <view class="flex-between">
+        <text class="stock-label">库存</text>
+        <text class="stock-text">{{item.stock || 0}} / {{item.total || 0}}</text>
+      </view>
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{calcPercent(item)}}%"></view>
+      </view>
+    </view>
+
+    <view class="food-actions">
+      <text class="action-link" bindtap="quickConsume" data-item="{{item}}">消耗</text>
+      <text class="action-link" bindtap="quickAdd" data-item="{{item}}">补货</text>
+      <text class="action-link" bindtap="editFood" data-item="{{item}}">编辑</text>
+      <text class="action-link danger" bindtap="deleteFood" data-id="{{item._id}}">删除</text>
+    </view>
+  </view>
+</view>
+
+<!-- 弹窗：消耗/补货 -->
+<view wx:if="{{showStockDialog}}" class="dialog-mask" bindtap="closeStockDialog">
+  <view class="dialog-box" catchtap="">
+    <text class="dialog-title">{{stockAction === 'consume' ? '消耗食物' : '补充库存'}}</text>
+    <text class="dialog-food">{{stockItem.name}}</text>
+    <input class="dialog-input" type="digit" value="{{stockAmount}}" placeholder="数量" bindinput="onStockAmount" />
+    <view class="dialog-buttons">
+      <button class="btn-cancel" bindtap="closeStockDialog">取消</button>
+      <button class="btn-primary btn-sm" bindtap="saveStock">确定</button>
+    </view>
+  </view>
+</view>
+
+<!-- 弹窗：添加/编辑食物 -->
+<view wx:if="{{showFoodDialog}}" class="dialog-mask" bindtap="closeFoodDialog">
+  <view class="dialog-box" catchtap="">
+    <text class="dialog-title">{{isFoodEdit ? '编辑食物' : '添加食物'}}</text>
+
+    <input class="form-input" value="{{foodForm.name}}" placeholder="食物名称 *" bindinput="onFoodField" data-field="name" />
+    <input class="form-input" value="{{foodForm.brand}}" placeholder="品牌" bindinput="onFoodField" data-field="brand" />
+
+    <picker value="{{foodForm.typeIndex}}" range="{{foodTypes}}" bindchange="onFoodType">
+      <view class="form-picker">类型: {{foodTypes[foodForm.typeIndex]}}</view>
+    </picker>
+
+    <input class="form-input" value="{{foodForm.spec}}" placeholder="规格（如：成猫粮）" bindinput="onFoodField" data-field="spec" />
+    <input class="form-input" type="digit" value="{{foodForm.package_weight}}" placeholder="单包装重量(g)" bindinput="onFoodField" data-field="package_weight" />
+    <input class="form-input" type="digit" value="{{foodForm.total}}" placeholder="总购买量(份)" bindinput="onFoodField" data-field="total" />
+    <input class="form-input" type="digit" value="{{foodForm.daily_serving}}" placeholder="每日建议喂食量(g)" bindinput="onFoodField" data-field="daily_serving" />
+
+    <picker value="{{foodForm.unitIndex}}" range="{{units}}" bindchange="onFoodUnit">
+      <view class="form-picker">单位: {{units[foodForm.unitIndex]}}</view>
+    </picker>
+
+    <textarea class="form-textarea" value="{{foodForm.notes}}" placeholder="备注" bindinput="onFoodField" data-field="notes" />
+
+    <view class="dialog-buttons">
+      <button class="btn-cancel" bindtap="closeFoodDialog">取消</button>
+      <button class="btn-primary btn-sm" bindtap="saveFood">保存</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,97 @@
+<!-- pages/index/index.wxml - 首页 -->
+<view class="container">
+  <!-- 顶部欢迎栏 -->
+  <view class="header">
+    <view class="header-top flex-between">
+      <view>
+        <text class="header-title">宠物喂食管家</text>
+        <text class="header-subtitle">{{todayDate}}</text>
+      </view>
+      <view class="header-actions">
+        <text class="family-badge" wx:if="{{familyName}}" bindtap="goFamily">{{familyName}}</text>
+        <text class="family-badge" wx:else bindtap="goFamily">+ 创建家庭</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 今日统计卡片 -->
+  <view class="stats-row">
+    <view class="stat-card">
+      <text class="stat-number">{{todayCount}}</text>
+      <text class="stat-label">今日喂食</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-number">{{petCount}}</text>
+      <text class="stat-label">我的宠物</text>
+    </view>
+    <view class="stat-card">
+      <text class="stat-number">{{scheduleCount}}</text>
+      <text class="stat-label">今日计划</text>
+    </view>
+  </view>
+
+  <!-- 快速操作 -->
+  <view class="quick-actions">
+    <view class="action-item" bindtap="quickFeed">
+      <text class="action-icon">🍽️</text>
+      <text class="action-text">快速喂食</text>
+    </view>
+    <view class="action-item" bindtap="goSchedule">
+      <text class="action-icon">⏰</text>
+      <text class="action-text">喂食计划</text>
+    </view>
+    <view class="action-item" bindtap="goFoods">
+      <text class="action-icon">🛒</text>
+      <text class="action-text">食物库存</text>
+    </view>
+    <view class="action-item" bindtap="goAddPet">
+      <text class="action-icon">🐾</text>
+      <text class="action-text">添加宠物</text>
+    </view>
+  </view>
+
+  <!-- 今日喂食记录 -->
+  <view class="section">
+    <view class="section-header flex-between">
+      <text class="section-title">今日喂食记录</text>
+      <text class="section-more" bindtap="goAllRecords">查看全部 →</text>
+    </view>
+
+    <view wx:if="{{todayRecords.length === 0}}" class="empty-state">
+      <text class="empty-icon">🍽️</text>
+      <text class="empty-text">今天还没有喂食记录</text>
+      <text class="empty-hint">点击上方「快速喂食」开始记录</text>
+    </view>
+
+    <view wx:for="{{todayRecords}}" wx:key="_id" class="feed-record">
+      <view class="record-left">
+        <text class="record-emoji">{{getPetEmoji(item.pet_name)}}</text>
+        <view class="record-info">
+          <text class="record-pet">{{item.pet_name}}</text>
+          <text class="record-detail">{{item.food_name}} {{item.amount}}{{item.unit}}</text>
+        </view>
+      </view>
+      <view class="record-right">
+        <text class="record-time">{{item._formatTime || ''}}</text>
+        <text class="record-by">{{item.type === 'scheduled' ? '按计划' : '手动'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 活跃宠物 -->
+  <view class="section">
+    <view class="section-header flex-between">
+      <text class="section-title">我的宠物</text>
+      <text class="section-more" bindtap="goPets">管理 →</text>
+    </view>
+
+    <scroll-view scroll-x class="pet-scroll">
+      <view wx:for="{{pets}}" wx:key="_id" class="pet-mini-card" bindtap="goPetDetail" data-id="{{item._id}}">
+        <image wx:if="{{item.avatar}}" src="{{item.avatar}}" class="pet-mini-avatar" mode="aspectFill" />
+        <view wx:else class="pet-mini-avatar-placeholder">{{getPetEmoji(item.name)}}</view>
+        <text class="pet-mini-name">{{item.name}}</text>
+        <text class="pet-mini-breed">{{item.breed}}</text>
+      </view>
+    </scroll-view>
+  </view>
+</view>

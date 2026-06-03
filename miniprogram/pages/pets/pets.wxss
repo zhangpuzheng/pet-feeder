@@ -1,0 +1,45 @@
+/* pages/pets/pets.wxss */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 32rpx;
+}
+.header-title { font-size: 36rpx; font-weight: 700; }
+.add-btn { font-size: 28rpx; color: #4CAF50; }
+
+.empty-state { text-align: center; padding: 120rpx 0; }
+.empty-icon { font-size: 80rpx; display: block; }
+.empty-text { color: #999; font-size: 28rpx; margin-top: 16rpx; display: block; }
+.empty-hint { color: #bbb; font-size: 24rpx; margin-top: 8rpx; display: block; }
+
+.pet-card {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  margin: 16rpx 24rpx;
+  padding: 24rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.04);
+}
+
+.pet-avatar { width: 100rpx; height: 100rpx; border-radius: 50%; }
+.pet-avatar-placeholder {
+  width: 100rpx; height: 100rpx;
+  border-radius: 50%;
+  background: #E8F5E9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44rpx;
+}
+
+.pet-info { flex: 1; margin-left: 24rpx; }
+.pet-name-row { display: flex; align-items: center; gap: 8rpx; }
+.pet-name { font-size: 32rpx; font-weight: 600; }
+.pet-gender { font-size: 24rpx; color: #4CAF50; }
+.pet-breed { font-size: 24rpx; color: #666; display: block; margin-top: 4rpx; }
+.pet-meta { display: flex; gap: 24rpx; margin-top: 8rpx; }
+.meta-item { font-size: 22rpx; color: #999; background: #F5F5F5; padding: 2rpx 12rpx; border-radius: 8rpx; }
+
+.pet-arrow { font-size: 36rpx; color: #ccc; }

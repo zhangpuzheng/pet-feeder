@@ -1,0 +1,73 @@
+<!-- pages/family/family.wxml - 家庭共享管理 -->
+<view class="container">
+  <view class="header">
+    <text class="header-title" wx:if="{{familyName}}">{{familyName}}</text>
+    <text class="header-title" wx:else>家庭管理</text>
+    <text class="header-sub">{{memberCount}} 位成员</text>
+  </view>
+
+  <!-- 家庭成员 -->
+  <view class="section">
+    <text class="section-title">成员</text>
+  </view>
+  <view wx:for="{{members}}" wx:key="_id" class="member-card">
+    <image wx:if="{{item.avatar_url}}" class="member-avatar" src="{{item.avatar_url}}" mode="aspectFill" />
+    <view wx:else class="member-avatar-placeholder">{{item.nickname ? item.nickname[0] : '?'}}</view>
+    <view class="member-info">
+      <text class="member-name">{{item.nickname || '匿名用户'}}</text>
+      <text class="member-role">{{item.role === 'owner' ? '创建者' : item.role === 'admin' ? '管理员' : '成员'}}</text>
+    </view>
+  </view>
+
+  <!-- 如果没有家庭 -->
+  <view wx:if="{{!familyId}}" class="empty-state">
+    <text class="empty-icon">👨‍👩‍👧‍👦</text>
+    <text class="empty-text">还没有创建家庭组</text>
+    <button class="btn-primary" bindtap="createFamily">创建我的家庭组</button>
+  </view>
+
+  <!-- 家庭操作 -->
+  <view wx:else class="section">
+    <text class="section-title">管理</text>
+
+    <view class="action-list">
+      <view class="action-item" bindtap="generateInvite">
+        <text class="action-icon">📨</text>
+        <view class="action-body">
+          <text class="action-label">生成邀请码</text>
+          <text class="action-hint">邀请家人加入管理宠物</text>
+        </view>
+        <text class="action-arrow">→</text>
+      </view>
+
+      <view wx:if="{{inviteCode}}" class="invite-box">
+        <text class="invite-label">邀请码</text>
+        <text class="invite-code">{{inviteCode}}</text>
+        <text class="invite-tip">有效期24小时，将此码发送给家人</text>
+        <button class="btn-outline btn-sm" bindtap="copyCode">复制</button>
+      </view>
+
+      <view class="action-item" bindtap="showJoinInput">
+        <text class="action-icon">🔗</text>
+        <view class="action-body">
+          <text class="action-label">加入家庭组</text>
+          <text class="action-hint">输入家人分享的邀请码</text>
+        </view>
+        <text class="action-arrow">→</text>
+      </view>
+
+      <view wx:if="{{showJoinInput}}" class="join-box">
+        <input class="form-input" value="{{joinCode}}" placeholder="请输入邀请码" bindinput="onJoinCode" />
+        <button class="btn-primary btn-sm" bindtap="joinFamily">加入</button>
+      </view>
+
+      <view class="action-item" bindtap="leaveFamily">
+        <text class="action-icon">🚪</text>
+        <view class="action-body">
+          <text class="action-label danger">退出家庭组</text>
+          <text class="action-hint">离开后将无法管理该家庭的宠物</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

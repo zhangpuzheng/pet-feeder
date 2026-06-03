@@ -1,0 +1,16 @@
+<!-- components/pet-card/pet-card.wxml - 宠物卡片组件 -->
+<view class="pet-card" bindtap="onTap" data-id="{{pet._id}}">
+  <image wx:if="{{pet.avatar}}" src="{{pet.avatar}}" class="pet-avatar" mode="aspectFill" />
+  <view wx:else class="pet-avatar-placeholder">
+    <text>{{pet.name ? pet.name[0] : '🐾'}}</text>
+  </view>
+  <view class="pet-info">
+    <text class="pet-name">{{pet.name}}</text>
+    <text class="pet-detail">{{pet.breed || '未知品种'}} · {{pet.weight || '?'}}kg</text>
+    <view class="pet-meta">
+      <text class="meta-item">今天喂食 {{pet._todayCount || 0}} 次</text>
+      <text wx:if="{{pet._nextFeed}}" class="meta-item next">下次 {{pet._nextFeed}}</text>
+    </view>
+  </view>
+  <view class="pet-arrow">→</view>
+</view>

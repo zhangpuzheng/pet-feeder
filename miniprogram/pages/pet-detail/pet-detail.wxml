@@ -1,0 +1,156 @@
+<!-- pages/pet-detail/pet-detail.wxml -->
+<view class="container">
+  <!-- 编辑模式：表单 -->
+  <view wx:if="{{isEditing}}">
+    <view class="form-group">
+      <text class="form-label">宠物名字 *</text>
+      <input class="form-input" value="{{form.name}}" placeholder="给TA取个名字吧" bindinput="onFieldChange" data-field="name" />
+    </view>
+    <view class="form-row">
+      <view class="form-group flex-1">
+        <text class="form-label">种类</text>
+        <picker value="{{speciesIndex}}" range="{{speciesList}}" bindchange="onSpeciesChange">
+          <view class="form-picker">{{speciesList[speciesIndex]}}</view>
+        </picker>
+      </view>
+      <view class="form-group flex-1">
+        <text class="form-label">性别</text>
+        <picker value="{{genderIndex}}" range="{{genderList}}" bindchange="onGenderChange">
+          <view class="form-picker">{{genderList[genderIndex]}}</view>
+        </picker>
+      </view>
+    </view>
+    <view class="form-group">
+      <text class="form-label">品种</text>
+      <input class="form-input" value="{{form.breed}}" placeholder="如: 金毛、英短" bindinput="onFieldChange" data-field="breed" />
+    </view>
+    <view class="form-row">
+      <view class="form-group flex-1">
+        <text class="form-label">出生日期</text>
+        <picker mode="date" value="{{form.birthday}}" bindchange="onBirthdayChange">
+          <view class="form-picker">{{form.birthday || '请选择'}}</view>
+        </picker>
+      </view>
+      <view class="form-group flex-1">
+        <text class="form-label">体重(kg)</text>
+        <input class="form-input" value="{{form.weight}}" placeholder="0.0" type="digit" bindinput="onFieldChange" data-field="weight" />
+      </view>
+    </view>
+    <view class="form-group">
+      <text class="form-label">备注</text>
+      <textarea class="form-textarea" value="{{form.notes}}" placeholder="一些关于TA的描述..." bindinput="onFieldChange" data-field="notes" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">头像</text>
+      <view class="avatar-upload" bindtap="uploadAvatar">
+        <image wx:if="{{form.avatar}}" src="{{form.avatar}}" class="avatar-preview" mode="aspectFill" />
+        <view wx:else class="avatar-placeholder">+ 上传照片</view>
+      </view>
+    </view>
+    <view class="form-buttons">
+      <button class="btn-primary" bindtap="savePet">保存</button>
+      <button wx:if="{{!isCreate}}" class="btn-outline mt-24" bindtap="cancelEdit">取消</button>
+    </view>
+  </view>
+
+  <!-- 查看模式：详情 + Tab -->
+  <view wx:else>
+    <!-- 宠物信息头部 -->
+    <view class="pet-header">
+      <image wx:if="{{pet.avatar}}" src="{{pet.avatar}}" class="pet-avatar-lg" mode="aspectFill" />
+      <view wx:else class="pet-avatar-lg-placeholder">{{pet.name ? pet.name[0] : '🐾'}}</view>
+      <text class="pet-name-lg">{{pet.name}}</text>
+      <text class="pet-sub">{{pet.breed}} · {{pet.gender === 'male' ? '♂' : pet.gender === 'female' ? '♀' : ''}} · {{pet.weight}}kg</text>
+      <text class="pet-sub" wx:if="{{pet.birthday}}">出生: {{pet.birthday}} · {{pet._age}}</text>
+      <button class="btn-edit" bindtap="startEdit">编辑资料</button>
+    </view>
+
+    <!-- Tab 切换 -->
+    <view class="tab-bar">
+      <view class="tab-item {{activeTab === 'info' ? 'active' : ''}}" bindtap="switchTab" data-tab="info">基本信息</view>
+      <view class="tab-item {{activeTab === 'weight' ? 'active' : ''}}" bindtap="switchTab" data-tab="weight">体重记录</view>
+      <view class="tab-item {{activeTab === 'health' ? 'active' : ''}}" bindtap="switchTab" data-tab="health">健康档案</view>
+    </view>
+
+    <!-- 基本信息 -->
+    <view wx:if="{{activeTab === 'info'}}" class="card">
+      <view class="info-row"><text class="info-label">种类</text><text class="info-value">{{pet.species || '未设置'}}</text></view>
+      <view class="info-row"><text class="info-label">品种</text><text class="info-value">{{pet.breed || '未设置'}}</text></view>
+      <view class="info-row"><text class="info-label">性别</text><text class="info-value">{{pet.gender === 'male' ? '公' : pet.gender === 'female' ? '母' : '未设置'}}</text></view>
+      <view class="info-row"><text class="info-label">体重</text><text class="info-value">{{pet.weight ? pet.weight + ' kg' : '未记录'}}</text></view>
+      <view class="info-row"><text class="info-label">出生日期</text><text class="info-value">{{pet.birthday || '未设置'}}</text></view>
+      <view class="info-row"><text class="info-label">备注</text><text class="info-value">{{pet.notes || '无'}}</text></view>
+    </view>
+
+    <!-- 体重记录 -->
+    <view wx:if="{{activeTab === 'weight'}}">
+      <view class="section-actions">
+        <button class="btn-sm" bindtap="addWeight">+ 记录体重</button>
+      </view>
+      <view wx:if="{{weightRecords.length === 0}}" class="empty-state">
+        <text class="empty-text">暂无体重记录</text>
+      </view>
+      <view wx:for="{{weightRecords}}" wx:key="_id" class="card weight-record">
+        <view class="flex-between">
+          <text class="record-weight">{{item.weight}} kg</text>
+          <text class="text-muted">{{item._formatDate}}</text>
+        </view>
+        <text class="record-notes" wx:if="{{item.notes}}">{{item.notes}}</text>
+      </view>
+    </view>
+
+    <!-- 健康档案 -->
+    <view wx:if="{{activeTab === 'health'}}">
+      <view class="section-actions">
+        <button class="btn-sm" bindtap="addHealth">+ 添加记录</button>
+      </view>
+      <view wx:if="{{healthRecords.length === 0}}" class="empty-state">
+        <text class="empty-text">暂无健康记录</text>
+      </view>
+      <view wx:for="{{healthRecords}}" wx:key="_id" class="card health-record">
+        <view class="flex-between">
+          <view>
+            <text class="health-type {{item.type}}">{{typeMap[item.type] || item.type}}</text>
+            <text class="health-title">{{item.title}}</text>
+          </view>
+          <text class="text-muted">{{item._formatDate}}</text>
+        </view>
+        <text class="health-desc" wx:if="{{item.description}}">{{item.description}}</text>
+        <text class="health-next" wx:if="{{item.next_date}}">下次: {{item.next_date}}</text>
+      </view>
+    </view>
+  </view>
+</view>
+
+<!-- 弹窗：添加体重 -->
+<view wx:if="{{showWeightDialog}}" class="dialog-mask" bindtap="closeWeightDialog">
+  <view class="dialog-box" catchtap="">
+    <text class="dialog-title">记录体重</text>
+    <input class="dialog-input" type="digit" value="{{weightForm.weight}}" placeholder="体重(kg)" bindinput="onWeightField" data-field="weight" />
+    <textarea class="form-textarea" value="{{weightForm.notes}}" placeholder="备注(可选)" bindinput="onWeightField" data-field="notes" />
+    <view class="dialog-buttons">
+      <button class="btn-cancel" bindtap="closeWeightDialog">取消</button>
+      <button class="btn-primary btn-sm" bindtap="saveWeight">保存</button>
+    </view>
+  </view>
+</view>
+
+<!-- 弹窗：添加健康记录 -->
+<view wx:if="{{showHealthDialog}}" class="dialog-mask" bindtap="closeHealthDialog">
+  <view class="dialog-box" catchtap="">
+    <text class="dialog-title">添加健康记录</text>
+    <picker value="{{healthForm.typeIndex}}" range="{{healthTypes}}" bindchange="onHealthTypeChange">
+      <view class="form-picker">{{healthTypes[healthForm.typeIndex]}}</view>
+    </picker>
+    <input class="dialog-input" value="{{healthForm.title}}" placeholder="标题" bindinput="onHealthField" data-field="title" />
+    <input class="dialog-input" value="{{healthForm.description}}" placeholder="描述(可选)" bindinput="onHealthField" data-field="description" />
+    <picker mode="date" value="{{healthForm.next_date}}" bindchange="onHealthNextDate">
+      <view class="form-picker">下次日期: {{healthForm.next_date || '不设置'}}</view>
+    </picker>
+    <textarea class="form-textarea" value="{{healthForm.notes}}" placeholder="备注" bindinput="onHealthField" data-field="notes" />
+    <view class="dialog-buttons">
+      <button class="btn-cancel" bindtap="closeHealthDialog">取消</button>
+      <button class="btn-primary btn-sm" bindtap="saveHealth">保存</button>
+    </view>
+  </view>
+</view>

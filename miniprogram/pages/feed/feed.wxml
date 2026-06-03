@@ -1,0 +1,79 @@
+<!-- pages/feed/feed.wxml - 快速喂食 & 记录列表 -->
+<view class="container">
+  <!-- 快速记录区 -->
+  <view class="quick-feed-card">
+    <text class="card-title">快速喂食记录</text>
+
+    <!-- 选择宠物 -->
+    <view class="form-group">
+      <text class="form-label">选择宠物</text>
+      <picker value="{{petIndex}}" range="{{petNames}}" bindchange="onPetChange">
+        <view class="form-picker">{{petNames[petIndex] || '请选择宠物'}}</view>
+      </picker>
+    </view>
+
+    <!-- 选择食物 -->
+    <view class="form-group">
+      <text class="form-label">选择食物</text>
+      <picker value="{{foodIndex}}" range="{{foodNames}}" bindchange="onFoodChange">
+        <view class="form-picker">{{foodNames[foodIndex] || '请选择食物'}}</view>
+      </picker>
+    </view>
+
+    <!-- 喂食量 -->
+    <view class="form-row">
+      <view class="form-group flex-1">
+        <text class="form-label">喂食量</text>
+        <input class="form-input" value="{{amount}}" placeholder="150" type="digit" bindinput="onAmountChange" />
+      </view>
+      <view class="form-group flex-1">
+        <text class="form-label">单位</text>
+        <picker value="{{unitIndex}}" range="{{units}}" bindchange="onUnitChange">
+          <view class="form-picker">{{units[unitIndex]}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 喂食时间 -->
+    <view class="form-group">
+      <text class="form-label">喂食时间</text>
+      <picker mode="time" value="{{feedTime}}" bindchange="onTimeChange">
+        <view class="form-picker">{{feedTime || '现在'}}</view>
+      </picker>
+    </view>
+
+    <!-- 备注 -->
+    <view class="form-group">
+      <input class="form-input" value="{{notes}}" placeholder="备注（可选）" bindinput="onNotesChange" />
+    </view>
+
+    <button class="btn-primary" bindtap="submitFeed">记录喂食</button>
+  </view>
+
+  <!-- 历史记录 -->
+  <view class="section">
+    <text class="section-title">喂食记录</text>
+  </view>
+
+  <view wx:if="{{records.length === 0}}" class="empty-state">
+    <text class="empty-text">暂无喂食记录</text>
+  </view>
+
+  <view wx:for="{{records}}" wx:key="_id" class="feed-record">
+    <view class="record-left">
+      <text class="record-emoji">🍽️</text>
+      <view>
+        <text class="record-pet">{{item.pet_name}}</text>
+        <text class="record-detail">{{item.food_name || '无'} } {{item.amount}}{{item.unit}} · {{item._relativeTime}}</text>
+      </view>
+    </view>
+    <view class="record-right">
+      <text class="record-time">{{item._formatDate}}</text>
+      <text class="record-del" bindtap="deleteRecord" data-id="{{item._id}}">删除</text>
+    </view>
+  </view>
+
+  <view wx:if="{{hasMore}}" class="load-more" bindtap="loadMore">
+    <text>加载更多</text>
+  </view>
+</view>

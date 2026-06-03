@@ -1,0 +1,73 @@
+<!-- pages/schedule/schedule.wxml - 喂食计划管理 -->
+<view class="container">
+  <view class="header flex-between">
+    <text class="header-title">喂食计划</text>
+    <text class="add-btn" bindtap="addSchedule">+ 添加</text>
+  </view>
+
+  <view wx:if="{{schedules.length === 0}}" class="empty-state">
+    <text class="empty-icon">⏰</text>
+    <text class="empty-text">暂无喂食计划</text>
+    <text class="empty-hint">点击右上角添加定时计划</text>
+  </view>
+
+  <view wx:for="{{schedules}}" wx:key="_id" class="card schedule-card">
+    <view class="flex-between">
+      <view class="flex-row">
+        <text class="schedule-pet">🐾 {{item.pet_name}}</text>
+        <text class="schedule-food">{{item.food_name || '未指定食物'}}</text>
+      </view>
+      <switch checked="{{item.is_active}}" bindchange="toggleSchedule" data-id="{{item._id}}" data-active="{{item.is_active}}" color="#4CAF50" />
+    </view>
+    <view class="schedule-detail">
+      <text class="schedule-amount">{{item.amount}}{{item.unit}}/次</text>
+      <text class="schedule-times">🕐 {{item._timesStr}}</text>
+    </view>
+    <view class="schedule-days">📅 {{item._daysStr}}</view>
+    <view class="schedule-actions">
+      <text class="action-link" bindtap="editSchedule" data-item="{{item}}">编辑</text>
+      <text class="action-link danger" bindtap="deleteSchedule" data-id="{{item._id}}">删除</text>
+    </view>
+  </view>
+</view>
+
+<!-- 弹窗：添加/编辑计划 -->
+<view wx:if="{{showDialog}}" class="dialog-mask" bindtap="closeDialog">
+  <view class="dialog-box" catchtap="">
+    <text class="dialog-title">{{isEdit ? '编辑计划' : '添加喂食计划'}}</text>
+
+    <picker value="{{form.petIndex}}" range="{{petNames}}" bindchange="onFormPet">
+      <view class="form-picker">宠物: {{petNames[form.petIndex] || '请选择'}}</view>
+    </picker>
+
+    <picker value="{{form.foodIndex}}" range="{{foodNames}}" bindchange="onFormFood">
+      <view class="form-picker">食物: {{foodNames[form.foodIndex] || '不关联'}}</view>
+    </picker>
+
+    <input class="form-input" type="digit" value="{{form.amount}}" placeholder="每餐喂食量" bindinput="onFormField" data-field="amount" />
+    <picker value="{{form.unitIndex}}" range="{{units}}" bindchange="onFormUnit">
+      <view class="form-picker">单位: {{units[form.unitIndex]}}</view>
+    </picker>
+
+    <!-- 喂食时间 -->
+    <view class="form-label">喂食时间 (可多选)</view>
+    <view class="time-chips">
+      <text wx:for="{{timeOptions}}" wx:key="*this" class="time-chip {{form.times.indexOf(item) > -1 ? 'active' : ''}}" bindtap="toggleTime" data-time="{{item}}">{{item}}</text>
+    </view>
+
+    <!-- 重复日 -->
+    <view class="form-label">重复日</view>
+    <view class="day-chips">
+      <text wx:for="{{dayOptions}}" wx:key="index" class="day-chip {{form.days_of_week.indexOf(item.value) > -1 ? 'active' : ''}}" bindtap="toggleDay" data-day="{{item.value}}">{{item.label}}</text>
+    </view>
+
+    <picker value="{{form.remind_before}}" range="{{remindOptions}}" bindchange="onFormRemind">
+      <view class="form-picker">提前提醒: {{remindOptions[form.remind_before]}}</view>
+    </picker>
+
+    <view class="dialog-buttons">
+      <button class="btn-cancel" bindtap="closeDialog">取消</button>
+      <button class="btn-primary btn-sm" bindtap="saveSchedule">保存</button>
+    </view>
+  </view>
+</view>

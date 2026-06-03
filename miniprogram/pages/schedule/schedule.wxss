@@ -1,0 +1,93 @@
+/* pages/schedule/schedule.wxss */
+.header { padding: 24rpx 32rpx; }
+.header-title { font-size: 36rpx; font-weight: 700; }
+.add-btn { font-size: 28rpx; color: #4CAF50; }
+
+.empty-state { text-align: center; padding: 120rpx 0; }
+.empty-icon { font-size: 80rpx; display: block; }
+.empty-text { color: #999; font-size: 28rpx; margin-top: 16rpx; }
+.empty-hint { color: #bbb; font-size: 24rpx; margin-top: 8rpx; }
+
+.schedule-card { margin-bottom: 16rpx; }
+.schedule-pet { font-size: 30rpx; font-weight: 600; margin-right: 12rpx; }
+.schedule-food { font-size: 24rpx; color: #666; background: #F5F5F5; padding: 4rpx 16rpx; border-radius: 8rpx; }
+.schedule-detail { margin-top: 16rpx; }
+.schedule-amount { font-size: 32rpx; font-weight: 700; color: #4CAF50; }
+.schedule-times { font-size: 24rpx; color: #666; margin-left: 16rpx; }
+.schedule-days { font-size: 22rpx; color: #999; margin-top: 8rpx; }
+.schedule-actions { display: flex; gap: 32rpx; margin-top: 16rpx; padding-top: 16rpx; border-top: 1px solid #F0F0F0; }
+.action-link { font-size: 24rpx; color: #4CAF50; }
+.action-link.danger { color: #E53935; }
+
+/* 弹窗 */
+.dialog-mask {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 100;
+}
+.dialog-box {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  width: 620rpx;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+.dialog-title { font-size: 32rpx; font-weight: 600; margin-bottom: 24rpx; text-align: center; }
+
+.form-label { font-size: 26rpx; color: #666; margin: 16rpx 0 8rpx; }
+.form-input {
+  background: #F5F5F5;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  margin-bottom: 16rpx;
+}
+.form-picker {
+  background: #F5F5F5;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 12rpx;
+}
+
+.time-chips { display: flex; flex-wrap: wrap; gap: 12rpx; }
+.time-chip {
+  background: #F5F5F5;
+  padding: 10rpx 24rpx;
+  border-radius: 24rpx;
+  font-size: 24rpx;
+  color: #666;
+}
+.time-chip.active { background: #E8F5E9; color: #4CAF50; font-weight: 600; }
+
+.day-chips { display: flex; gap: 8rpx; }
+.day-chip {
+  width: 68rpx; height: 68rpx;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22rpx;
+  background: #F5F5F5;
+  color: #666;
+}
+.day-chip.active { background: #4CAF50; color: #fff; }
+
+.dialog-buttons { display: flex; gap: 16rpx; margin-top: 24rpx; justify-content: flex-end; }
+.btn-cancel {
+  font-size: 28rpx;
+  background: #F5F5F5;
+  color: #666;
+  padding: 16rpx 32rpx;
+  border-radius: 12rpx;
+  border: none;
+}
+.btn-sm {
+  font-size: 28rpx;
+  background: #4CAF50;
+  color: #fff;
+  padding: 16rpx 32rpx;
+  border-radius: 12rpx;
+  border: none;
+}

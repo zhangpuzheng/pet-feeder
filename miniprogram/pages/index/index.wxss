@@ -1,0 +1,110 @@
+/* pages/index/index.wxss */
+.header {
+  background: linear-gradient(135deg, #4CAF50, #66BB6A);
+  padding: 40rpx 32rpx 48rpx;
+  color: #fff;
+  border-radius: 0 0 32rpx 32rpx;
+}
+.header-title { font-size: 40rpx; font-weight: 700; display: block; }
+.header-subtitle { font-size: 24rpx; opacity: 0.85; margin-top: 8rpx; display: block; }
+.family-badge {
+  background: rgba(255,255,255,0.25);
+  padding: 8rpx 20rpx;
+  border-radius: 24rpx;
+  font-size: 22rpx;
+}
+
+/* 统计卡片 */
+.stats-row {
+  display: flex;
+  margin: -28rpx 24rpx 24rpx;
+  gap: 16rpx;
+}
+.stat-card {
+  flex: 1;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 28rpx 16rpx;
+  text-align: center;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.08);
+}
+.stat-number { font-size: 44rpx; font-weight: 700; color: #4CAF50; display: block; }
+.stat-label { font-size: 22rpx; color: #999; margin-top: 6rpx; display: block; }
+
+/* 快速操作 */
+.quick-actions {
+  display: flex;
+  justify-content: space-around;
+  background: #fff;
+  margin: 0 24rpx;
+  padding: 24rpx 0;
+  border-radius: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.04);
+}
+.action-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.action-icon { font-size: 48rpx; }
+.action-text { font-size: 22rpx; color: #666; margin-top: 8rpx; }
+
+/* 区块 */
+.section { margin: 24rpx 24rpx 0; }
+.section-header { margin-bottom: 16rpx; }
+.section-title { font-size: 32rpx; font-weight: 600; }
+.section-more { font-size: 24rpx; color: #4CAF50; }
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 48rpx 0;
+  background: #fff;
+  border-radius: 16rpx;
+}
+.empty-icon { font-size: 64rpx; display: block; }
+.empty-text { color: #999; font-size: 28rpx; margin-top: 16rpx; display: block; }
+.empty-hint { color: #bbb; font-size: 24rpx; margin-top: 8rpx; display: block; }
+
+/* 喂食记录 */
+.feed-record {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  padding: 24rpx;
+  border-radius: 12rpx;
+  margin-bottom: 12rpx;
+}
+.record-left { display: flex; align-items: center; gap: 16rpx; }
+.record-emoji { font-size: 40rpx; }
+.record-pet { font-size: 28rpx; font-weight: 600; display: block; }
+.record-detail { font-size: 24rpx; color: #666; display: block; }
+.record-right { text-align: right; }
+.record-time { font-size: 28rpx; display: block; }
+.record-by { font-size: 22rpx; color: #4CAF50; display: block; }
+
+/* 宠物横向滚动 */
+.pet-scroll { white-space: nowrap; }
+.pet-mini-card {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+  margin-right: 16rpx;
+  width: 160rpx;
+}
+.pet-mini-avatar { width: 80rpx; height: 80rpx; border-radius: 50%; }
+.pet-mini-avatar-placeholder {
+  width: 80rpx; height: 80rpx;
+  border-radius: 50%;
+  background: #E8F5E9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+}
+.pet-mini-name { font-size: 26rpx; font-weight: 600; margin-top: 8rpx; }
+.pet-mini-breed { font-size: 20rpx; color: #999; }

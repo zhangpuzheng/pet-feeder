@@ -1,0 +1,60 @@
+<!-- pages/stats/stats.wxml - 统计分析 -->
+<view class="container">
+  <view class="header">
+    <text class="header-title">数据统计</text>
+  </view>
+
+  <!-- 宠物选择 -->
+  <view class="section flex-between">
+    <picker value="{{petIndex}}" range="{{petNames}}" bindchange="onPetChange">
+      <view class="pet-selector">{{petNames[petIndex] || '全部宠物'}}</view>
+    </picker>
+    <picker value="{{periodIndex}}" range="{{periods}}" bindchange="onPeriodChange">
+      <view class="period-selector">{{periods[periodIndex]}}</view>
+    </picker>
+  </view>
+
+  <!-- 概览卡片 -->
+  <view class="overview-cards">
+    <view class="overview-card">
+      <text class="overview-value">{{summary.totalFeeds}}</text>
+      <text class="overview-label">喂食次数</text>
+    </view>
+    <view class="overview-card">
+      <text class="overview-value">{{summary.totalAmount}}g</text>
+      <text class="overview-label">总喂食量</text>
+    </view>
+    <view class="overview-card">
+      <text class="overview-value">{{summary.avgPerDay}}</text>
+      <text class="overview-label">日均次数</text>
+    </view>
+  </view>
+
+  <!-- 喂食趋势图表 -->
+  <view class="card">
+    <text class="card-title">喂食趋势</text>
+    <canvas type="2d" id="feedChart" class="chart"></canvas>
+  </view>
+
+  <!-- 食物偏好 -->
+  <view class="card">
+    <text class="card-title">食物偏好</text>
+    <canvas type="2d" id="foodChart" class="chart-small"></canvas>
+  </view>
+
+  <!-- 体重变化 -->
+  <view class="card" wx:if="{{petIndex > 0}}">
+    <text class="card-title">体重变化趋势</text>
+    <canvas type="2d" id="weightChart" class="chart"></canvas>
+  </view>
+
+  <!-- 最近记录 -->
+  <view class="section">
+    <text class="section-title">最近喂食记录</text>
+  </view>
+  <view wx:for="{{recentRecords}}" wx:key="_id" class="mini-record">
+    <text class="mr-pet">{{item.pet_name}}</text>
+    <text class="mr-amount">{{item.amount}}{{item.unit}}</text>
+    <text class="mr-time">{{item._formatDate}}</text>
+  </view>
+</view>
